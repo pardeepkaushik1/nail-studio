@@ -10,9 +10,50 @@ type GalleryItem = {
 
 type ServiceItem = {
   title: string;
-  // duration: string;
-  description: string;
+  mobileTitle: string;
+  icon: "extensions" | "manicure" | "brush" | "sparkles";
+  price: string;
 };
+
+function ServiceIcon({ name }: { name: ServiceItem["icon"] }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="size-6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {name === "extensions" && (
+        <>
+          <path d="M9 3h6v4H9z" />
+          <path d="M10 7v2l-2 2v9h8v-9l-2-2V7" />
+          <path d="M8 14h8" />
+        </>
+      )}
+      {name === "manicure" && (
+        <path d="M8 11V5a1 1 0 0 1 2 0v5-2a1 1 0 0 1 2 0v2-3a1 1 0 0 1 2 0v3-1a1 1 0 0 1 2 0v5a6 6 0 0 1-6 6h-1a4 4 0 0 1-3.5-2.1L4 15a1.4 1.4 0 0 1 2.1-1.8L8 15" />
+      )}
+      {name === "brush" && (
+        <>
+          <path d="m14 4 6 6" />
+          <path d="m12 6 6 6" />
+          <path d="m5 17 10-10 3 3L8 20H5z" />
+          <path d="M5 17v3" />
+        </>
+      )}
+      {name === "sparkles" && (
+        <>
+          <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+          <path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 type ProductItem = {
   title: string;
@@ -49,26 +90,40 @@ const featuredDesigns: GalleryItem[] = [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ_ToU7uUhc1jFDqJh8Rp-lujSLbrug3m9eMC5K_l5bg&s=10",
     alt: "Rose-gold aura nail art with botanical details",
   },
+  {
+    title: "Blush Ombre",
+    description:
+      "A seamless fade from soft blush to a delicate, natural-looking tip.",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfzMmZBpya2XL82Zu-91ngUbE7cruUM_t4YNhCtEsThw&s=10",
+    alt: "Soft blush ombre nail design",
+  },
 ];
 
 const services: ServiceItem[] = [
   {
     title: "Gel Nail Extensions",
-    // duration: "Duration shared at booking",
-    description:
-      "Extensions shaped to suit your preferred length, style and everyday routine.",
+    mobileTitle: "Gel Extensions",
+    icon: "extensions",
+    price: "From ₹599",
   },
   {
     title: "Manicure & Nail Care",
-    // duration: "Duration shared at booking",
-    description:
-      "A tidy, considered manicure with gentle nail preparation and a polished finish.",
+    mobileTitle: "Manicure",
+    icon: "manicure",
+    price: "From ₹699",
   },
   {
     title: "Custom Nail Art",
-    // duration: "Duration shared at booking",
-    description:
-      "Personalised colours and details for celebrations, events or everyday wear.",
+    mobileTitle: "Custom Art",
+    icon: "brush",
+    price: "From ₹899",
+  },
+  {
+    title: "Nail Art Add-On",
+    mobileTitle: "Art Add-On",
+    icon: "sparkles",
+    price: "From ₹1199",
   },
 ];
 
@@ -77,7 +132,8 @@ const products: ProductItem[] = [
     title: "Nail Polish",
     description:
       "Explore shades and finishes selected for your nail-care routine.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRe9embsuiiR6SscuzdIPplk6OYzxajIa_pnHKVFYIwYw&s",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRe9embsuiiR6SscuzdIPplk6OYzxajIa_pnHKVFYIwYw&s",
     alt: "Blush nail polish bottle",
   },
   {
@@ -223,7 +279,7 @@ export default function Home() {
           />
           <div
             aria-label="Featured nail designs"
-            className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:auto-rows-auto md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 md:snap-none lg:grid-cols-3"
+            className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:auto-rows-auto md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 md:snap-none lg:grid-cols-4"
             tabIndex={0}
           >
             {featuredDesigns.map((item) => (
@@ -236,10 +292,10 @@ export default function Home() {
                   <img
                     src={item.image}
                     alt={item.alt}
-                    className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                    className="aspect-[3/2] w-full object-cover transition duration-300 group-hover:scale-105 md:aspect-[4/3]"
                   />
                 </div>
-                <div className="p-3 md:p-5">
+                <div className="p-2 md:p-5">
                   <h3 className="font-display text-base leading-snug text-foreground transition group-hover:text-primary md:text-xl md:leading-normal">
                     {item.title}
                   </h3>
@@ -253,8 +309,9 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="flex flex-col md:contents">
       {/* Services */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
+      <section className="order-2 mx-auto max-w-7xl px-6 py-16 md:order-none md:px-10 md:py-20">
         <SectionHeading
           eyebrow="Personal appointments"
           title="Popular Services"
@@ -264,31 +321,31 @@ export default function Home() {
         />
         <div
           aria-label="Popular services"
-          className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:auto-rows-auto md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0 md:snap-none"
+          className="grid grid-cols-2 gap-3 pb-2 md:grid md:auto-rows-auto md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0 md:snap-none lg:grid-cols-4"
           tabIndex={0}
         >
           {services.map((service) => (
             <article
               key={service.title}
-              className="flex h-full w-[85%] shrink-0 snap-start flex-col rounded-xl border border-outline/30 bg-white p-3 shadow-sm md:w-auto md:shrink md:p-6"
+              className="flex h-full min-w-0 flex-col justify-center rounded-xl border border-outline/30 bg-white p-2 text-center shadow-sm md:w-auto md:shrink md:justify-start md:p-6 md:text-left"
             >
-              <div className="mb-3 flex flex-col items-start gap-2 md:mb-5 md:flex-row md:items-center md:justify-between md:gap-3">
-                <span className="rounded-full bg-blush px-2.5 py-1 text-[11px] font-medium text-primary md:px-3 md:text-xs">
-                  Nail Service
+              <div className="grid grid-cols-[auto_1fr] items-center gap-2 text-center md:flex md:flex-col md:items-start md:gap-5 md:text-left">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blush text-primary">
+                  <ServiceIcon name={service.icon} />
                 </span>
-                {/* <span className="text-[11px] leading-4 text-foreground/60 md:text-xs md:leading-normal">
-                  {service.duration}
-                </span> */}
+                <div>
+                  <h3 className="whitespace-nowrap font-display text-[12px] leading-tight text-foreground md:whitespace-normal md:text-2xl md:leading-normal">
+                    <span className="md:hidden">{service.mobileTitle}</span>
+                    <span className="hidden md:inline">{service.title}</span>
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-primary md:hidden">
+                    {service.price}
+                  </p>
+                </div>
               </div>
-              <h3 className="font-display text-lg leading-tight text-foreground md:text-2xl md:leading-normal">
-                {service.title}
-              </h3>
-              <p className="mt-2 flex-1 text-xs leading-5 text-foreground/70 md:mt-3 md:text-sm md:leading-7">
-                {service.description}
-              </p>
               <Link
                 href="/contact"
-                className="mt-3 block border-t border-outline/30 pt-3 text-xs leading-5 font-semibold text-primary hover:underline md:mt-6 md:pt-4 md:text-sm md:leading-normal"
+                className="hidden mt-1 border-t border-outline/30 pt-1 text-[11px] leading-4 font-semibold text-primary hover:underline md:mt-6 md:block md:pt-4 md:text-sm md:leading-normal"
               >
                 Enquire about this service →
               </Link>
@@ -298,7 +355,7 @@ export default function Home() {
       </section>
 
       {/* Products */}
-      <section className="border-y border-outline/20 bg-surface-low py-16 md:py-20">
+      <section className="order-1 border-y border-outline/20 bg-surface-low py-16 md:order-none md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <SectionHeading
             eyebrow="Studio favourites"
@@ -315,16 +372,16 @@ export default function Home() {
             {products.map((product) => (
               <article
                 key={product.title}
-                className="w-[85%] shrink-0 snap-start overflow-hidden rounded-xl border border-outline/30 bg-white shadow-sm md:w-auto md:shrink"
+                className="w-[75%] shrink-0 snap-start overflow-hidden rounded-xl border border-outline/30 bg-white shadow-sm md:w-auto md:shrink"
               >
                 <div className="overflow-hidden bg-surface-container">
                   <img
                     src={product.image}
                     alt={product.alt}
-                    className="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105 md:aspect-square"
+                    className="aspect-[3/2] w-full object-cover transition duration-300 hover:scale-105 md:aspect-square"
                   />
                 </div>
-                <div className="p-3 md:p-5">
+                <div className="p-2 md:p-5">
                   <h3 className="font-display text-base leading-snug text-foreground md:text-xl md:leading-normal">
                     {product.title}
                   </h3>
@@ -343,9 +400,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </div>
 
+      <div className="flex flex-col md:contents">
       {/* About the artist */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
+      <section className="order-2 mx-auto max-w-7xl px-6 py-16 md:order-none md:px-10 md:py-20">
         <div className="grid items-center gap-8 rounded-2xl border border-outline/30 bg-blush p-6 md:p-10 lg:grid-cols-2 lg:gap-12">
           <div className="overflow-hidden rounded-xl border border-outline/30 bg-white">
             <img
@@ -381,7 +440,7 @@ export default function Home() {
       </section>
 
       {/* Studio gallery */}
-      <section className="mx-auto max-w-7xl px-6 pb-16 md:px-10 md:pb-20">
+      <section className="order-1 mx-auto max-w-7xl px-6 pb-16 md:order-none md:px-10 md:pb-20">
         <SectionHeading
           eyebrow="A peek inside the studio"
           title="Fresh from the Studio"
@@ -405,6 +464,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </div>
     </main>
   );
 }
