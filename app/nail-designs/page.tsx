@@ -15,8 +15,6 @@ type NailDesign = {
   id: number;
   title: string;
   category: DesignCategory;
-  priceLabel: string;
-  description: string;
   image: string;
   imageAlt: string;
 };
@@ -40,9 +38,6 @@ const nailDesigns: NailDesign[] = [
     id: 1,
     title: "Sheer Micro-French",
     category: "French Nails",
-    priceLabel: "Price on request",
-    description:
-      "Whisper-thin ivory smile line over a translucent rosy-nude builder base.",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBkkdQtahXn51ypE_4NlYo1VzrOR33O7NjdsemorAgQ&s=10",
     imageAlt: "Sheer micro French almond nail design",
@@ -51,9 +46,6 @@ const nailDesigns: NailDesign[] = [
     id: 2,
     title: "Ivory Pearl Bridal",
     category: "Bridal Nails",
-    priceLabel: "Price on request",
-    description:
-      "Soft glazed pearl finish with delicate hand-painted micro-florals.",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzkiCp5aZH06m2i-XQrJFMPcKpAD9PLfDygrMQ9xHpPQ&s=10",
     imageAlt: "Ivory pearl bridal nail design",
@@ -62,9 +54,6 @@ const nailDesigns: NailDesign[] = [
     id: 3,
     title: "Rose-Gold Line",
     category: "Minimal Nails",
-    priceLabel: "Price on request",
-    description:
-      "Clean sheer-nude oval nails accented with a single metallic rose-gold thread.",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBkkdQtahXn51ypE_4NlYo1VzrOR33O7NjdsemorAgQ&s=10",
     imageAlt: "Minimalist rose gold line oval nail design",
@@ -73,9 +62,6 @@ const nailDesigns: NailDesign[] = [
     id: 4,
     title: "Dusty Rose Gloss",
     category: "Gel Nails",
-    priceLabel: "Price on request",
-    description:
-      "High-shine soft gel extensions in a universally flattering dusty blush tone.",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzkiCp5aZH06m2i-XQrJFMPcKpAD9PLfDygrMQ9xHpPQ&s=10",
     imageAlt: "Dusty rose gloss soft gel nail design",
@@ -84,9 +70,6 @@ const nailDesigns: NailDesign[] = [
     id: 5,
     title: "Blush Ombré",
     category: "Acrylic Nails",
-    priceLabel: "Price on request",
-    description:
-      "Seamless baby-boomer fade from warm blush to milky ivory with subtle shimmer.",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzkiCp5aZH06m2i-XQrJFMPcKpAD9PLfDygrMQ9xHpPQ&s=10",
     imageAlt: "Blush ombre ballerina acrylic nail design",
@@ -95,9 +78,6 @@ const nailDesigns: NailDesign[] = [
     id: 6,
     title: "Rose-Gold Aura Swirl",
     category: "Creative Nail Art",
-    priceLabel: "Price on request",
-    description:
-      "Hand-painted botanicals layered over a dreamy blush airbrush aura.",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBkkdQtahXn51ypE_4NlYo1VzrOR33O7NjdsemorAgQ&s=10",
     imageAlt: "Rose gold aura swirl creative nail art design",
@@ -144,7 +124,7 @@ export default function NailDesignsPage() {
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveCategory(category)}
-              className={`rounded-full border px-5 py-2.5 text-sm transition-colors duration-200 ${
+              className={`rounded-full border px-3 py-1.5 text-xs transition-colors duration-200 ${
                 isActive
                   ? "border-primary bg-primary text-white shadow-sm"
                   : "border-outline bg-white text-foreground/70 hover:border-primary hover:text-primary"
@@ -158,13 +138,13 @@ export default function NailDesignsPage() {
 
       {/* Design cards */}
       {filteredDesigns.length > 0 ? (
-        <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-3 items-stretch gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {filteredDesigns.map((design) => (
             <article
               key={design.id}
-              className="flex h-full flex-col overflow-hidden rounded-2xl border border-outline/70 bg-white shadow-sm transition-shadow duration-200 hover:shadow-md"
+              className="overflow-hidden rounded-xl border border-outline/70 bg-white shadow-sm transition-shadow duration-200 hover:shadow-md"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-surface-low">
+              <div className="aspect-square overflow-hidden bg-surface-low">
                 {/* Remote Stitch reference image; replace with real portfolio photo later. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -173,34 +153,6 @@ export default function NailDesignsPage() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                 />
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <div className="mb-3 flex items-center justify-between gap-3">
-                  <span className="text-xs font-medium uppercase tracking-wider text-primary">
-                    {design.category}
-                  </span>
-                  <span className="whitespace-nowrap text-sm font-medium text-foreground">
-                    {design.priceLabel}
-                  </span>
-                </div>
-
-                <h2 className="font-display text-2xl text-foreground">
-                  {design.title}
-                </h2>
-                <p className="mt-2 flex-1 text-sm leading-6 text-foreground/70">
-                  {design.description}
-                </p>
-
-                <Link
-                  href={{
-                    pathname: "/contact",
-                    query: { design: design.title },
-                  }}
-                  className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-container"
-                >
-                  Book This Design <span aria-hidden="true" className="ml-2">→</span>
-                </Link>
               </div>
             </article>
           ))}
