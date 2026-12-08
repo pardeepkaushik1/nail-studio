@@ -147,15 +147,15 @@ function ServicesPage() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center rounded-full bg-primary px-1 py-2 text-[10px] font-medium text-white transition hover:bg-primary-container md:px-5 md:py-3 md:text-sm"
+                      className="inline-flex w-full items-center justify-center rounded-full bg-primary px-1 py-1.5 text-[9px] font-medium text-white transition hover:bg-primary-container md:px-5 md:py-3 md:text-sm"
                     >
-                      Enquire 
+                      Enquire
                     </a>
                   ) : (
                     <button
                       type="button"
                       disabled
-                      className="w-full cursor-not-allowed rounded-full bg-primary/70 px-5 py-3 text-sm font-medium text-white"
+                      className="w-full cursor-not-allowed rounded-full bg-primary/70 px-1 py-1.5 text-[9px] font-medium text-white md:px-5 md:py-3 md:text-sm"
                       title="Add the studio WhatsApp number in data/business.ts"
                     >
                       WhatsApp details pending
