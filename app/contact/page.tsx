@@ -1,6 +1,11 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import { getWhatsAppUrl } from "@/data/business";
 
 type AppointmentForm = {
@@ -32,6 +37,9 @@ const initialForm: AppointmentForm = {
   const [form, setForm] = useState<AppointmentForm>(initialForm);
   const [notice, setNotice] = useState("");
   const [noticeIsError, setNoticeIsError] = useState(false);
+  const [activeMobileTab, setActiveMobileTab] = useState<"form" | "studio">(
+    "form",
+  );
 
   function updateField<K extends keyof AppointmentForm>(
     field: K,
@@ -89,6 +97,15 @@ const initialForm: AppointmentForm = {
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   }
 
+  function handleTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+    event.preventDefault();
+    const nextTab = activeMobileTab === "form" ? "studio" : "form";
+    setActiveMobileTab(nextTab);
+    document.getElementById(`contact-${nextTab}-tab`)?.focus();
+  }
+
   const inputClassName =
     "w-full rounded-xl border border-outline bg-white px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-foreground/40 focus:border-primary focus:ring-2 focus:ring-primary/15";
 
@@ -109,8 +126,56 @@ const initialForm: AppointmentForm = {
           </p>
         </header>
 
+        <div
+          role="tablist"
+          aria-label="Contact sections"
+          onKeyDown={handleTabKeyDown}
+          className="mb-6 grid grid-cols-2 rounded-xl border border-outline/50 bg-surface-low p-1 lg:hidden"
+        >
+          <button
+            id="contact-form-tab"
+            type="button"
+            role="tab"
+            aria-selected={activeMobileTab === "form"}
+            aria-controls="contact-form-panel"
+            tabIndex={activeMobileTab === "form" ? 0 : -1}
+            onClick={() => setActiveMobileTab("form")}
+            className={`rounded-lg px-4 py-3 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+              activeMobileTab === "form"
+                ? "bg-white text-primary shadow-sm"
+                : "text-foreground/70"
+            }`}
+          >
+            Form
+          </button>
+          <button
+            id="contact-studio-tab"
+            type="button"
+            role="tab"
+            aria-selected={activeMobileTab === "studio"}
+            aria-controls="contact-studio-panel"
+            tabIndex={activeMobileTab === "studio" ? 0 : -1}
+            onClick={() => setActiveMobileTab("studio")}
+            className={`rounded-lg px-4 py-3 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+              activeMobileTab === "studio"
+                ? "bg-white text-primary shadow-sm"
+                : "text-foreground/70"
+            }`}
+          >
+            Studio detail
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          <aside className="flex flex-col gap-6 lg:col-span-5">
+          <aside
+            id="contact-studio-panel"
+            role="tabpanel"
+            aria-labelledby="contact-studio-tab"
+            tabIndex={0}
+            className={`${
+              activeMobileTab === "studio" ? "flex" : "hidden"
+            } flex-col gap-6 lg:col-span-5 lg:flex`}
+          >
             <section className="rounded-2xl border border-outline/50 bg-surface-low p-6 md:p-8">
               <h2 className="font-display text-2xl text-foreground md:text-3xl">
                 Studio details
@@ -176,7 +241,15 @@ const initialForm: AppointmentForm = {
             </p>
           </aside>
 
-          <section className="rounded-2xl border border-outline/50 bg-white p-6 shadow-sm md:p-9 lg:col-span-7">
+          <section
+            id="contact-form-panel"
+            role="tabpanel"
+            aria-labelledby="contact-form-tab"
+            tabIndex={0}
+            className={`${
+              activeMobileTab === "form" ? "block" : "hidden"
+            } rounded-2xl border border-outline/50 bg-white p-6 shadow-sm md:p-9 lg:col-span-7 lg:block`}
+          >
             <div className="mb-7">
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                 Appointment enquiry

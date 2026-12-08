@@ -3,77 +3,11 @@
 import { useMemo, useState } from "react";
 import { getWhatsAppUrl } from "@/data/business";
 import Link from "next/link";
-
-type ProductCategory = "Nail Polish" | "Nail Care" | "Press-On Nails";
-type FilterCategory = "All Products" | ProductCategory;
-
-type Product = {
-  slug: string;
-  name: string;
-  category: ProductCategory;
-  description: string;
-  image: string;
-  imageAlt: string;
-};
-
-const categories: FilterCategory[] = [
-  "All Products",
-  "Nail Polish",
-  "Nail Care",
-  "Press-On Nails",
-];
-
-const products: Product[] = [
-  {
-    slug: "velvet-blush-polish",
-    name: "Velvet Blush Polish",
-    category: "Nail Polish",
-    description:
-      "A sheer blush-toned lacquer with a soft, glossy finish for an understated everyday look.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT62lasdEy7UcCy5geporoFdb3RaJeUVom7Ixgm-nQozw&s",
-    imageAlt: "Velvet blush nail polish bottle",
-  },
-  {
-    slug: "rose-cuticle-elixir",
-    name: "Rose Cuticle Elixir",
-    category: "Nail Care",
-    description:
-      "A cuticle-care oil concept with a botanical-inspired finish for your nail-care routine.",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn-Z5Zbw63zfi2ULitvHoBBoc31k_A6NRsKEZ6BKPUDg&s",
-    imageAlt: "Rose cuticle elixir dropper bottle",
-  },
-  {
-    slug: "blush-french-press-ons",
-    name: "Blush French Press-Ons",
-    category: "Press-On Nails",
-    description:
-      "A reusable press-on nail set concept with a soft blush base and French-inspired tips.",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW2PC0BgIJvit1Ya_vwC8Xz2qpYW0NqIo2f7XUa77p2g&s",
-    imageAlt: "Blush French press-on nail set",
-  },
-  {
-    slug: "atelier-care-kit",
-    name: "Atelier Care Kit",
-    category: "Nail Care",
-    description:
-      "A curated nail-care kit concept for keeping natural nails neat between appointments.",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGwS2dsjr4EmHX9Nf9fEIVFtR1xvS3RFF2s2wTKJBEVQ&s=10",
-    imageAlt: "Atelier nail care kit",
-  },
-  {
-    slug: "bridal-pearl-press-ons",
-    name: "Bridal Pearl Press-Ons",
-    category: "Press-On Nails",
-    description:
-      "An occasion-inspired press-on set concept with a pearl-like sheen and delicate detailing.",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-mDFcjdFR2S7xDo5fnu81IAwiWdDMG89JP-W1d7qs3A&s=10",
-    imageAlt: "Bridal pearl press-on nail set",
-  },
-];
+import {
+  productCategories as categories,
+  products,
+  type FilterCategory,
+} from "@/data/products";
 
 function ShopPage() {
   const [activeCategory, setActiveCategory] =

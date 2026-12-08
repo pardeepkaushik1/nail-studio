@@ -28,7 +28,7 @@ const studioValues = [
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto w-full max-w-7xl px-6 py-12 md:px-10 md:py-20">
         <section className="mb-16 grid grid-cols-1 items-center gap-10 lg:mb-20 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+          <div className="mx-auto w-[95%] md:w-full lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-outline/60 bg-surface-low shadow-sm">
               {/* This Stitch image is a temporary visual. Replace it with the artist's real photo before launch. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -95,19 +95,19 @@ const studioValues = [
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
             {studioValues.map((value) => (
               <article
                 key={value.number}
-                className="flex h-full flex-col rounded-2xl border border-outline/50 bg-white p-6 md:p-7"
+                className="flex h-full w-[86%] shrink-0 snap-start flex-col rounded-2xl border border-outline/50 bg-white p-4 md:w-auto md:shrink md:p-7"
               >
-                <span className="mb-7 text-xs font-semibold tracking-[0.2em] text-rose-gold">
+                <span className="mb-4 text-xs font-semibold tracking-[0.2em] text-rose-gold md:mb-7">
                   {value.number}
                 </span>
-                <h3 className="font-display text-2xl text-foreground">
+                <h3 className="font-display text-xl text-foreground md:text-2xl">
                   {value.title}
                 </h3>
-                <p className="mt-4 text-sm leading-7 text-foreground/70">
+                <p className="mt-2 text-xs leading-5 text-foreground/70 md:mt-4 md:text-sm md:leading-7">
                   {value.description}
                 </p>
               </article>

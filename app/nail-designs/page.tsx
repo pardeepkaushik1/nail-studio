@@ -2,91 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-
-type DesignCategory =
-  | "French Nails"
-  | "Bridal Nails"
-  | "Minimal Nails"
-  | "Gel Nails"
-  | "Acrylic Nails"
-  | "Creative Nail Art";
-
-type NailDesign = {
-  id: number;
-  title: string;
-  category: DesignCategory;
-  image: string;
-  imageAlt: string;
-};
-
-const categories = [
-  "All Designs",
-  "French Nails",
-  "Bridal Nails",
-  "Minimal Nails",
-  "Gel Nails",
-  "Acrylic Nails",
-  "Creative Nail Art",
-] as const;
-
-type CategoryFilter = (typeof categories)[number];
-
-// These are Stitch reference images. Replace them with the artist's real work
-// before the website is published.
-const nailDesigns: NailDesign[] = [
-  {
-    id: 1,
-    title: "Sheer Micro-French",
-    category: "French Nails",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBkkdQtahXn51ypE_4NlYo1VzrOR33O7NjdsemorAgQ&s=10",
-    imageAlt: "Sheer micro French almond nail design",
-  },
-  {
-    id: 2,
-    title: "Ivory Pearl Bridal",
-    category: "Bridal Nails",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzkiCp5aZH06m2i-XQrJFMPcKpAD9PLfDygrMQ9xHpPQ&s=10",
-    imageAlt: "Ivory pearl bridal nail design",
-  },
-  {
-    id: 3,
-    title: "Rose-Gold Line",
-    category: "Minimal Nails",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBkkdQtahXn51ypE_4NlYo1VzrOR33O7NjdsemorAgQ&s=10",
-    imageAlt: "Minimalist rose gold line oval nail design",
-  },
-  {
-    id: 4,
-    title: "Dusty Rose Gloss",
-    category: "Gel Nails",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzkiCp5aZH06m2i-XQrJFMPcKpAD9PLfDygrMQ9xHpPQ&s=10",
-    imageAlt: "Dusty rose gloss soft gel nail design",
-  },
-  {
-    id: 5,
-    title: "Blush Ombré",
-    category: "Acrylic Nails",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzkiCp5aZH06m2i-XQrJFMPcKpAD9PLfDygrMQ9xHpPQ&s=10",
-    imageAlt: "Blush ombre ballerina acrylic nail design",
-  },
-  {
-    id: 6,
-    title: "Rose-Gold Aura Swirl",
-    category: "Creative Nail Art",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBkkdQtahXn51ypE_4NlYo1VzrOR33O7NjdsemorAgQ&s=10",
-    imageAlt: "Rose gold aura swirl creative nail art design",
-  },
-];
+import {
+  nailDesignCategories as categories,
+  nailDesigns,
+  type NailDesignFilterCategory,
+} from "@/data/products";
 
 export default function NailDesignsPage() {
   const [activeCategory, setActiveCategory] =
-    useState<CategoryFilter>("All Designs");
+    useState<NailDesignFilterCategory>("All Designs");
 
   const filteredDesigns =
     activeCategory === "All Designs"

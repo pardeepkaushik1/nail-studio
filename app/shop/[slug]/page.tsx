@@ -168,25 +168,25 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
               <Link
                 key={item.slug}
                 href={`/shop/${item.slug}`}
-                className="group overflow-hidden rounded-2xl border border-outline/60 bg-white transition hover:-translate-y-1 hover:shadow-md"
+                className="group flex overflow-hidden rounded-2xl border border-outline/60 bg-white transition hover:-translate-y-1 hover:shadow-md md:block"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-surface-low p-3">
+                <div className="aspect-square w-2/5 shrink-0 overflow-hidden bg-surface-low p-2 md:aspect-[4/3] md:w-auto md:p-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.image}
                     alt={item.imageAlt}
                     loading="lazy"
-                    className="h-full w-full rounded-xl object-cover transition duration-300 group-hover:scale-[1.02]"
+                    className="h-full w-full rounded-lg object-cover transition duration-300 group-hover:scale-[1.02] md:rounded-xl"
                   />
                 </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                <div className="flex min-w-0 flex-1 flex-col justify-center p-3 md:block md:p-5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-primary md:text-xs md:tracking-[0.16em]">
                     {item.category}
                   </p>
-                  <h3 className="mt-2 font-display text-xl text-foreground group-hover:text-primary">
+                  <h3 className="mt-1 font-display text-base leading-tight text-foreground group-hover:text-primary md:mt-2 md:text-xl md:leading-normal">
                     {item.name}
                   </h3>
-                  <p className="mt-2 text-sm text-foreground/60">
+                  <p className="mt-1 text-xs text-foreground/60 md:mt-2 md:text-sm">
                     {item.priceLabel}
                   </p>
                 </div>

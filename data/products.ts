@@ -1,3 +1,4 @@
+// Shared data for the shop, product detail pages, and nail-design gallery.
 export type ProductCategory = "Nail Polish" | "Nail Care" | "Press-On Nails";
 
 export type Product = {
@@ -13,6 +14,8 @@ export type Product = {
   goodToKnow: string;
 };
 
+
+
 // These are sample products from the Stitch design, not confirmed inventory.
 // Replace the names, photos, descriptions, and prices with the owner's real products.
 export const products: Product[] = [
@@ -24,7 +27,7 @@ export const products: Product[] = [
       "A sheer blush-toned lacquer with a soft, glossy finish for an understated everyday look.",
     longDescription:
       "A soft blush shade designed to complement an everyday look. Ask the studio to confirm the available shade, bottle size, and current availability before ordering.",
-    image: "/images/velvet-blush-polish.png",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT62lasdEy7UcCy5geporoFdb3RaJeUVom7Ixgm-nQozw&s",
     imageAlt: "Velvet blush nail polish bottle",
     priceLabel: "Price on request",
     features: ["Sheer blush-inspired shade", "Glossy-look finish", "Everyday colour concept"],
@@ -39,7 +42,7 @@ export const products: Product[] = [
     longDescription:
       "A botanical-inspired cuticle-care product concept for a simple at-home nail-care routine. Contact the studio for product ingredients, size, and availability.",
     image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrA63k178064tqfXqIKFVmb7DESbKNG03AiFmkjxzIvMIieo--RpNdTwqkL9Hy66fmrOMGqycmvfd6hpzmOsDbeKKkeBoE3rkMOrPwvspwrp5H0havIh7vk6-cEG_qx4dvg-g8bRk",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn-Z5Zbw63zfi2ULitvHoBBoc31k_A6NRsKEZ6BKPUDg&s",
     imageAlt: "Rose cuticle elixir dropper bottle",
     priceLabel: "Price on request",
     features: ["Cuticle-care product concept", "Botanical-inspired presentation", "For an at-home care routine"],
@@ -54,7 +57,7 @@ export const products: Product[] = [
     longDescription:
       "A soft blush base paired with a French-inspired tip. Confirm available nail shapes, sizing, set contents, and application instructions with the studio before ordering.",
     image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrAjrmZqhxAXo2TDseQ-1WlCN9ZHbnuQcMTQ-9ov7h0zYYkgI7Dao4tGK7UXIFX7V-nK2BpSU4BqOuzh4i8fDJSAoLFXtc_qsYm01RDF6-Qa42nnkUixdHYWGG3fJaQTP0lVPRDfZ",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW2PC0BgIJvit1Ya_vwC8Xz2qpYW0NqIo2f7XUa77p2g&s",
     imageAlt: "Blush French press-on nail set",
     priceLabel: "Price on request",
     features: ["Blush base with French-inspired tips", "Reusable set concept", "Shape and sizing to be confirmed"],
@@ -69,7 +72,7 @@ export const products: Product[] = [
     longDescription:
       "A curated kit concept for maintaining a neat nail-care routine between studio visits. Ask the studio which tools and products are included in the actual kit.",
     image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrAXg3e-tmItW0epk9EvrY4Py812Iimz0hS2GacO9FyXlUIGk-lJBo3o-WJIW1fsDfdp7Wd8Y5T10mCPT3aq1fvsvQITPypMoNMuE8oTAHExEiusZndib270ZzHAwLkAeTx_sKg9S",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGwS2dsjr4EmHX9Nf9fEIVFtR1xvS3RFF2s2wTKJBEVQ&s=10",
     imageAlt: "Atelier nail care kit",
     priceLabel: "Price on request",
     features: ["Nail-care kit concept", "Designed for between-visit care", "Contents to be confirmed"],
@@ -84,13 +87,15 @@ export const products: Product[] = [
     longDescription:
       "An occasion-inspired press-on design concept with a soft pearl-like look. Contact the studio to confirm sizing, customisation options, and availability.",
     image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrCraaQ0Mq3fkCBaJS3Q9Iy3HQj8fTrTiEzD6gc0cVziTrrrOihhkZvkV2pAgpTZcWsZQg12fRje5TvOjdrHIui4Vb1fPrCSU6kRlqmCgBAXNG7FP25BLBPBCjcKQpF9SO-7Pisfi",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-mDFcjdFR2S7xDo5fnu81IAwiWdDMG89JP-W1d7qs3A&s=10",
     imageAlt: "Bridal pearl press-on nail set",
     priceLabel: "Price on request",
     features: ["Pearl-inspired finish", "Delicate occasion styling", "Custom sizing to be confirmed"],
     goodToKnow: "Lead time, sizing, and customisation should be confirmed before ordering.",
   },
 ];
+
+
 
 export const productCategories = [
   "All Products",
@@ -100,3 +105,87 @@ export const productCategories = [
 ] as const;
 
 export type FilterCategory = (typeof productCategories)[number];
+
+export type NailDesignCategory =
+  | "French Nails"
+  | "Bridal Nails"
+  | "Minimal Nails"
+  | "Gel Nails"
+  | "Acrylic Nails"
+  | "Creative Nail Art";
+
+export type NailDesign = {
+  id: number;
+  title: string;
+  category: NailDesignCategory;
+  image: string;
+  imageAlt: string;
+};
+
+export const nailDesignCategories = [
+  "All Designs",
+  "French Nails",
+  "Bridal Nails",
+  "Minimal Nails",
+  "Gel Nails",
+  "Acrylic Nails",
+  "Creative Nail Art",
+] as const;
+
+export type NailDesignFilterCategory =
+  (typeof nailDesignCategories)[number];
+
+
+
+// These are Stitch reference images. Replace them with the artist's real work
+// before the website is published.
+export const nailDesigns: NailDesign[] = [
+  {
+    id: 1,
+    title: "Sheer Micro-French",
+    category: "French Nails",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBkkdQtahXn51ypE_4NlYo1VzrOR33O7NjdsemorAgQ&s=10",
+    imageAlt: "Sheer micro French almond nail design",
+  },
+  {
+    id: 2,
+    title: "Ivory Pearl Bridal",
+    category: "Bridal Nails",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzkiCp5aZH06m2i-XQrJFMPcKpAD9PLfDygrMQ9xHpPQ&s=10",
+    imageAlt: "Ivory pearl bridal nail design",
+  },
+  {
+    id: 3,
+    title: "Rose-Gold Line",
+    category: "Minimal Nails",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBkkdQtahXn51ypE_4NlYo1VzrOR33O7NjdsemorAgQ&s=10",
+    imageAlt: "Minimalist rose gold line oval nail design",
+  },
+  {
+    id: 4,
+    title: "Dusty Rose Gloss",
+    category: "Gel Nails",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzkiCp5aZH06m2i-XQrJFMPcKpAD9PLfDygrMQ9xHpPQ&s=10",
+    imageAlt: "Dusty rose gloss soft gel nail design",
+  },
+  {
+    id: 5,
+    title: "Blush Ombré",
+    category: "Acrylic Nails",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzkiCp5aZH06m2i-XQrJFMPcKpAD9PLfDygrMQ9xHpPQ&s=10",
+    imageAlt: "Blush ombre ballerina acrylic nail design",
+  },
+  {
+    id: 6,
+    title: "Rose-Gold Aura Swirl",
+    category: "Creative Nail Art",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBkkdQtahXn51ypE_4NlYo1VzrOR33O7NjdsemorAgQ&s=10",
+    imageAlt: "Rose gold aura swirl creative nail art design",
+  },
+];
