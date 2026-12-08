@@ -125,7 +125,7 @@ function ShopPage() {
 
         <section
           aria-label="Shop products"
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
           {visibleProducts.map((product) => {
             const whatsappUrl = getWhatsAppUrl(
@@ -135,46 +135,47 @@ function ShopPage() {
             return (
               <article
                 key={product.slug}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-outline/60 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md"
+                className="grid h-full grid-cols-[40%_minmax(0,1fr)] grid-rows-[1fr_auto] overflow-hidden rounded-2xl border border-outline/60 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md md:grid-cols-1"
               >
-                {/* Clickable Product Details */}
                 <Link
                   href={`/shop/${product.slug}`}
-                  className="group flex flex-1 flex-col"
+                  className="group relative row-span-2 block aspect-square overflow-hidden bg-surface-low p-2 md:row-span-1 md:aspect-[4/3] md:p-3"
                 >
-                  <div className="aspect-[4/3] overflow-hidden bg-surface-low p-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={product.image}
-                      alt={product.imageAlt}
-                      loading="lazy"
-                      className="h-full w-full rounded-xl object-cover transition duration-300 group-hover:scale-[1.02]"
-                    />
-                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={product.image}
+                    alt={product.imageAlt}
+                    loading="lazy"
+                    className="h-full w-full rounded-lg object-cover transition duration-300 group-hover:scale-[1.02] md:rounded-xl"
+                  />
+                </Link>
 
-                  <div className="flex flex-1 flex-col px-6 py-6">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                <div className="flex min-w-0 flex-col justify-center px-3 py-3 md:px-6 md:py-5">
+                  <Link
+                    href={`/shop/${product.slug}`}
+                    className="group flex flex-1 flex-col"
+                  >
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-primary md:text-xs md:tracking-[0.18em]">
                       {product.category}
                     </span>
 
-                    <h2 className="mt-3 font-display text-2xl text-foreground group-hover:text-primary">
+                    <h2 className="mt-2 font-display text-base leading-tight text-foreground group-hover:text-primary md:mt-3 md:text-2xl md:leading-8">
                       {product.name}
                     </h2>
 
-                    <p className="mt-3 flex-1 text-sm leading-7 text-foreground/70">
+                    <p className="mt-2 text-xs leading-5 text-foreground/70 md:mt-3 md:flex-1 md:text-sm md:leading-7">
                       {product.description}
                     </p>
-                  </div>
-                </Link>
+                  </Link>
+                </div>
 
-                {/* Separate WhatsApp Button */}
-                <div className="px-6 pb-6">
+                <div className="col-start-2 px-3 pb-3 md:col-start-1 md:px-6 md:pb-5">
                   {whatsappUrl ? (
                     <a
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-white transition hover:bg-primary-container"
+                      className="inline-flex w-full items-center justify-center rounded-full bg-primary px-2 py-1.5 text-[10px] font-medium text-white transition hover:bg-primary-container md:px-5 md:py-2.5 md:text-sm"
                     >
                       Enquire to Order
                     </a>
@@ -182,7 +183,7 @@ function ShopPage() {
                     <button
                       type="button"
                       disabled
-                      className="w-full cursor-not-allowed rounded-full bg-primary/70 px-5 py-3 text-sm font-medium text-white"
+                      className="w-full cursor-not-allowed rounded-full bg-primary/70 px-2 py-1.5 text-[10px] font-medium text-white md:px-5 md:py-2.5 md:text-sm"
                     >
                       WhatsApp details pending
                     </button>
